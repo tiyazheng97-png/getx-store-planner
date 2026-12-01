@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,"><title>门店空间规划 · GetX</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="capacity.css"><link rel="stylesheet" href="auto-design.css">
+  <link rel="stylesheet" href="store-references.css">
+  <link rel="stylesheet" href="survey-editor.css"><link rel="stylesheet" href="survey-cases.css"><link rel="stylesheet" href="space-tour.css">
+  <script defer src="survey-trace.js"></script><script defer src="survey-sketch.js"></script><script defer src="survey-sheet-match.js"></script><script defer src="survey-pixels.js"></script><script defer src="survey-editor.js"></script><script defer src="survey-drafts.js"></script>
+  <script defer src="survey-cases.js"></script><script defer src="scene-review.js"></script><script defer src="space-tour.js"></script>
+  <script defer src="vendor/three.min.js"></script>
+  <script defer src="chair-motion.js"></script><script defer src="reference-layout.js"></script><script defer src="survey-infill.js"></script><script defer src="survey-engine.js"></script><script defer src="lounge-enclosure.js"></script><script defer src="private-room-fit.js"></script><script defer src="seat-districts.js"></script><script defer src="booth-allocation.js"></script><script defer src="engine.js"></script><script defer src="style-layout.js"></script><script defer src="renderer.js"></script><script defer src="model-export.js"></script>
+  <script defer src="planner-service.js"></script>
+  <script defer src="browser-ocr.js"></script>
+  <script defer src="equipment-editor.js"></script><script defer src="lounge-registry.js"></script><script defer src="windows.js"></script><script defer src="store-examples.js"></script>
+  <script defer src="blender-station-data.js"></script><script defer src="blender-station.js"></script>
+  <script defer src="study-assets.js"></script><script defer src="lounge-assets.js"></script><script defer src="interior-finish.js"></script><script defer src="floor-walk.js"></script><script defer src="scene-view.js"></script>
+  <script defer src="drawing-export.js"></script><script defer src="vendor/gltf-exporter.js"></script><script defer src="store-references.js"></script><script defer src="store-measurements.js"></script><script defer src="room-spec-editor.js"></script><script defer src="auto-design.js"></script><script defer src="jinan-asbuilt.js"></script><script defer src="jinan-wing.js"></script><script defer src="jinan-hall-rows.js"></script><script defer src="planner.js"></script>
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="studio.js"></script>
+</head>
+<body>
+  <header class="top"><div class="top-inner">
+    <div class="brand"><b>Get<span>X</span></b><i></i><span>空间设计</span></div>
+    <nav class="studio-nav" aria-label="规划工作台"><button type="button" id="studio-brief-nav" data-open-brief aria-current="page">设计工作台</button><button type="button" id="studio-result-nav" data-open-result disabled>生成结果</button></nav>
+    <div class="top-actions"><button id="library" hidden class="button quiet"><span class="icon" data-icon="library"></span>模板库</button></div>
+  </div></header>
+  <main>
+    <section class="heading"><h1>门店空间规划</h1><span class="studio-file-state" id="studio-file-state"><i></i><span>待导入户型</span></span></section>
+    <form id="auto-design" class="brief-panel panel">
+      <div class="brief-source">
+        <section class="studio-upload-panel" aria-labelledby="upload-heading">
+          <h2 id="upload-heading">原始户型图</h2>
+          <label class="brief-upload" id="shell-drop">
+            <input type="file" id="shell-file" accept="image/png,image/jpeg,image/webp">
+            <img id="shell-thumb" alt="待设计的原始户型" hidden>
+            <span><strong id="shell-title">选择或拖入空开间图纸</strong><small id="shell-caption">PNG、JPG 或 WebP · 支持带尺寸的直角户型</small></span>
+          </label>
+          <div class="brief-examples"><span>用样图试排</span><button type="button" data-shell="jinan">济南侧翼户型</button><button type="button" data-shell="jinan-new">济南双窗户型</button><button type="button" data-shell="beijing">北京原图</button><a class="reference-link" href="?example=jinan&amp;layout=asbuilt" target="_blank" rel="noopener">查看济南实店 76 席</a></div>
+          <label class="field" id="known-area-field" hidden>图纸所示的套内轮廓面积（m²）<input id="known-area" type="number" min="4" max="1600" step="any" placeholder="图上没有可靠标尺时填写"></label>
+          <p id="source-note" class="brief-memo" aria-live="polite"></p>
+        </section>
+        <div class="studio-readouts" aria-label="本次规划指标">
+          <div><span>可售席位目标</span><strong id="studio-target">—</strong><small>席</small></div>
+          <div><span>包间席位需求</span><strong id="studio-private">—</strong><small>席</small></div>
+          <div><span>主过道净宽</span><strong id="studio-aisle">—</strong><small>m</small></div>
+        </div>
+        <section class="brief-furniture" aria-labelledby="furniture-title">
+          <div class="furniture-head"><h2 id="furniture-title">自习区桌椅尺寸</h2><span>毫米 mm</span></div>
+          <fieldset id="brief-desk-size">
+            <legend class="sr-only">自习桌椅实测尺寸（毫米）</legend>
+            <div class="furniture-row"><label class="field">基础桌面宽<input id="brief-desk-w" type="number" min="400" max="3000" value="800" required></label><label class="field">基础桌面深<input id="brief-desk-d" type="number" min="300" max="2000" value="500" required></label><label class="field">基础桌面高<input id="brief-desk-h" type="number" min="300" max="1500" value="750" required></label></div>
+            <div class="furniture-row"><label class="field">椅宽<input id="brief-chair-w" type="number" min="250" max="1500" value="610" required></label><label class="field">椅深<input id="brief-chair-d" type="number" min="250" max="1500" value="500" required></label><label class="field">含头枕总高<input id="brief-chair-h" type="number" min="300" max="1600" value="1170" required></label></div>
+            <div class="furniture-row"><label class="field">脚轮最大跨距<input id="brief-wheel" type="number" min="250" max="1800" value="650" placeholder="未测"></label></div>
+            <div class="furniture-depth"><label class="field">就坐总进深<input id="brief-desk-total" type="number" min="550" max="6000" value="1200" required></label><p>从桌子靠墙的一边量到有人就坐时的椅背。椅后通道另计。</p></div>
+            <div id="brief-seat-specs" class="room-specs"></div>
+            <div class="furniture-save"><button type="button" id="remember-sizes" class="reference-link">记住这组尺寸</button><button type="button" id="restore-measured" class="reference-link">载入门店实测参数</button><span id="remember-status" role="status"></span></div>
+          </fieldset>
+        </section>
+      </div>
+      <div class="brief-program">
+        <h2>区域数量约束</h2>
+        <div class="brief-target"><label class="field" for="brief-target">可售总席位目标<input id="brief-target" type="number" value="50" min="50" max="1000" required></label><small>含包间内的座位，休息座椅另计。</small></div>
+        <section class="brief-section" id="brief-study-section">
+          <h3>自习区域</h3>
+          <p class="brief-memo">同类席位集中布置。观景席留空时，按已确认的窗位优先排满。填 0 可停用该席型。</p>
+          <div class="brief-rooms">
+            <label class="field">沉浸桌预估数量<input id="brief-immersive" type="number" min="0" max="1000" placeholder="自动分配"></label>
+            <label class="field">观景桌预估数量<input id="brief-window" type="number" min="0" max="1000" placeholder="按窗位分配"></label>
+            <label class="field">VIP 座位预估数量<input id="brief-vip" type="number" value="4" min="0" max="1000" required></label>
+          </div>
+        </section>
+        <section class="brief-section" id="brief-rooms-section">
+          <h3>包间区域</h3>
+          <div class="brief-rooms">
+          <label class="field">单人间（间）<input id="brief-single" type="number" value="1" min="0" max="32" required></label>
+          <label class="field">双人间（间）<input id="brief-double" type="number" value="1" min="0" max="32" required></label>
+          <label class="field">三人间（间）<input id="brief-triple" type="number" value="0" min="0" max="32" required></label>
+        </div>
+          <div id="brief-room-specs" class="room-specs"></div>
+        </section>
+        <section class="brief-section" id="brief-lounge-section">
+          <h3>休息区域</h3>
+          <div id="brief-lounge-spec" class="room-specs"></div><div id="brief-rest-inventory"></div>
+        </section>
+        <section class="brief-section" id="brief-extra-section">
+          <h3>其他设备和通道要求</h3>
+          <div class="brief-params">
+            <label class="field">主过道净宽（mm）<input id="brief-main-aisle" type="number" min="600" max="4000" value="1500" required></label>
+            <label class="field">收椅后的通道净宽（mm）<input id="brief-stowed-aisle" type="number" min="300" max="4000" value="1550" required></label>
+            <label class="field">拉椅后保留的通道净宽（mm）<input id="brief-row-aisle" type="number" min="300" max="4000" value="1000" required></label>
+            <label class="field">起身时向后拉椅（mm）<input id="brief-chair-pull" type="number" min="200" max="1200" value="200" required></label>
+            <label class="field">椅子每侧活动余量（mm）<input id="brief-chair-side" type="number" min="0" max="500" value="80" required></label>
+          </div>
+          <div id="brief-extra-list"></div><button id="brief-add-device" type="button" class="button light">添加其他落地设备</button>
+        </section>
+      </div>
+      <div class="brief-footer"><p role="status" aria-live="polite" id="brief-status"></p><button class="button primary" id="auto-generate" type="submit" disabled><span class="icon" data-icon="generate"></span>自动生成座位图</button></div>
+    </form>
+    <div id="workspace-tools"><button id="show-advanced" type="button" class="reference-link" aria-expanded="false">打开详细规划工具</button></div>
+    <div id="planner-workspace" class="workspace" hidden>
+      <aside class="panel settings"><div class="panel-title"><span class="icon" data-icon="settings"></span><h2>设计参数</h2></div>
+        <div class="store-source">
+          <button type="button" id="import-survey" class="button light">手动测绘户型</button>
+          <div id="survey-cases"></div>
+          <div id="survey-current" hidden><strong id="survey-name"></strong><span id="survey-meta"></span><button id="edit-survey" type="button" class="reference-link">编辑轮廓、门窗与障碍</button><button type="button" class="reference-link" id="save-survey">保存户型草案</button></div>
+          <label class="field">起始方案<select id="project"><optgroup label="容量试排"><option value="capacity150">150 m² · 三种包间＋窄桌试配</option><option value="capacity135">135 m² · 现款桌型试排</option><option value="capacity120">120 m² · 狭长偏门 · 现款桌型</option><option value="capacity120center">120 m² · 10 × 12 m 对照户型</option></optgroup><optgroup label="实店格局与基础方案"><option value="large">入口会客长桌 · 带单间</option><option value="small">侧廊吧台 · 无单间</option><option value="niche">L 形转折 · 侧翼休息区</option><option value="service">入口服务角 · VIP 优先</option><option value="basic">基础试排 · 矩形户型</option></optgroup><option value="custom" disabled>当前编辑方案</option></select></label><button id="shenyang" type="button" class="button light">载入沈阳店采集草稿</button><p id="store-context"></p></div>
+        <form id="params" novalidate>
+          <details open><summary>户型与动线 · 米</summary><div class="fields" id="shell-fields"></div></details>
+          <details><summary>外墙窗洞 · 米</summary><div id="window-editor"></div></details>
+          <details><summary>座椅与通道净空 · 毫米</summary><div class="fields" id="furniture-fields"></div></details>
+          <details open><summary>功能分区</summary><div class="fields" id="zone-fields"></div><label id="survey-lounge-field" hidden class="field">休息区至入口的直线距离<select id="survey-lounge-limit"><option value="">按席数比选位置</option><option value="3">休息区近边距门口中心 ≤ 3 m</option><option value="5">休息区近边距门口中心 ≤ 5 m</option></select></label></details>
+          <details><summary>休息区设备与桌椅 · 毫米</summary><div id="equipment-editor"></div></details>
+          <div class="generate-wrap"><button class="button primary" type="submit"><span class="icon" data-icon="generate"></span>生成布局方案</button></div>
+        </form>
+        <div class="project-file"><button type="button" id="save" class="button light">保存为模板</button><button type="button" id="open-project" class="button light">打开已保存的方案</button><input type="file" id="project-file" accept=".json,application/json" hidden></div>
+      </aside>
+      <div class="result-col">
+        <section class="panel capacity-overview" aria-label="可售席位与目标">
+          <div class="capacity-total"><span>可售总席</span><div><strong id="total-seats">—</strong><small>席</small></div></div>
+          <div class="target-readout"><strong id="target-status" role="status">正在试排</strong><span id="target-detail"></span></div>
+        </section>
+        <section class="panel drawing">
+          <div class="drawing-head"><h2 id="result-title">座位设计图</h2><div class="view-actions">
+            <button id="play-build" type="button" class="button light" hidden>播放 3D 生成过程</button>
+            <button type="button" class="button light" data-view="3d" aria-pressed="true"><span class="icon" data-icon="cube"></span>三维模型</button>
+            <button id="download" type="button" class="button dark" hidden><span class="icon" data-icon="export"></span>下载方案</button>
+          </div></div>
+          <div id="plan-inspection" class="plan-inspection" hidden>
+            <div role="group" aria-label="平面图显示方式"><button type="button" id="district-mode" aria-pressed="true">功能分区</button><button type="button" id="chair-mode" aria-pressed="false">同时拉椅</button></div>
+            <span id="inspection-caption" aria-live="polite"></span>
+          </div>
+          <div class="stage">
+            <span class="plot-tag" id="plot-tag"></span>
+            <svg id="plot" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="门店空间布局预览"></svg>
+            <div id="scene" role="region" aria-label="可旋转、平移和缩放的三维门店"></div>
+            <div id="invalid" hidden><strong>当前参数无法生成布局</strong><ul></ul></div>
+            <p id="floor-walk-hint" hidden role="status"></p>
+            <div class="rotate" id="rotate"><button type="button" id="floor-walk-toggle" class="word" aria-pressed="false" aria-controls="scene" hidden>进入室内</button><button id="turn-left" title="向左旋转" aria-label="向左旋转">↶</button><button id="turn-right" title="向右旋转" aria-label="向右旋转">↷</button><button id="zoom-out" title="缩小" aria-label="缩小">−</button><button id="zoom-in" title="放大" aria-label="放大">＋</button><button id="reset-view" class="word" type="button">全店</button><button id="close-up" class="word" type="button">工位近景</button><button id="lounge-focus" class="word" type="button">休息区</button></div>
+          </div>
+          <div id="space-tour" hidden></div>
+          <div id="partition-review" hidden><span id="partition-spec"></span><div><button type="button" id="partition-focus" class="reference-link">查看休息区隔墙和门</button> <button type="button" id="partition-operate" class="button light" hidden>打开休息区门</button></div></div>
+          <div class="figure-foot"><span id="view-caption"></span><div class="scene-options" id="scene-options"><label>工位外观<select id="station-style"><option value="mixed">混合展示</option><option value="A">A · 观景桌</option><option value="B">B · 沉浸桌</option><option value="V">V · 拱门帘厢</option></select></label><label><input type="checkbox" id="seat-labels">座号</label></div></div>
+          <div id="seat-mix" class="seat-mix" hidden aria-label="按工位类型统计与定位"></div><div id="seat-detail" hidden><select id="seat-number" aria-label="选择本席型的具体座号"></select><span id="seat-detail-text"></span><button type="button" class="reference-link" id="seat-type-focus">查看三维近景</button></div>
+          <div id="jinan-comparison" class="case-comparison" hidden>
+            <span id="jinan-comparison-caption"></span><a id="jinan-comparison-link" class="reference-link" target="_blank" rel="noopener"></a>
+            <a id="jinan-cad-link" class="reference-link" href="references/jinan-new-shell.png" target="_blank" rel="noopener" hidden>查看原始户型</a>
+          </div>
+        </section>
+        <section class="metrics panel" aria-label="布局统计">
+          <div><span>户型净面积</span><strong id="area">—</strong><small>m²</small></div><div><span>开放席</span><strong id="seats">—</strong><small>席</small></div><div><span>房内席</span><strong id="room-seats">—</strong><small>席</small></div><div><span>独立房间</span><strong id="rooms">—</strong><small>间</small></div><div><span>休息区面积</span><strong id="lounge">—</strong><small>m²</small></div>
+        </section>
+        <section id="result-furniture" class="panel desk-comparison">
+          <div class="furniture-head"><h2>调整桌椅尺寸</h2><span>毫米 mm</span></div>
+          <form id="result-size-form" novalidate><div id="result-furniture-fields" class="fields"></div><div id="result-seat-specs" class="room-specs"></div><div id="result-room-specs" class="room-specs"></div></form>
+          <p id="size-feedback" role="status">修改尺寸后自动重排。</p>
+        </section>
+        <section class="panel notes" id="result-notes" hidden><h2>方案说明</h2><ul id="notes"></ul></section>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </main>
+  <dialog id="generation-progress" aria-labelledby="generation-title" aria-describedby="generation-phase">
+    <div class="generation-signal" aria-hidden="true">
+      <canvas id="generation-traces"></canvas><i class="signal-core"></i>
+    </div>
+    <div class="generation-body">
+      <h2 id="generation-title">正在生成座位图</h2>
+      <p id="generation-phase" role="status" aria-live="polite"></p>
+      <ol class="generation-track" aria-label="生成阶段"><li>读取户型</li><li>排布空间</li><li>生成视图</li></ol>
+      <button id="cancel-generation" type="button" class="reference-link">取消生成</button>
+    </div>
+  </dialog>
+  <dialog id="modal"><div class="modal-head"><h2 id="modal-title"></h2><button id="close" class="close" aria-label="关闭">×</button></div><div id="modal-body"></div></dialog>
+</body>
+</html>

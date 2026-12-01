@@ -1,0 +1,34 @@
+.capacity-overview{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 22px;background:#f8fbf4}
+.capacity-total{display:flex;align-items:center;gap:16px}.capacity-total>span{font-size:15px;font-weight:650}
+.capacity-total strong{font-size:38px;line-height:1;letter-spacing:-.055em;font-variant-numeric:tabular-nums;color:var(--green)}
+.capacity-total small{margin-left:5px;font-size:13px;color:var(--muted)}.target-readout{text-align:right;display:grid;gap:3px}
+.target-readout strong{font-size:15px;color:#245444}.target-readout span,.compare-head p{font-size:13px;line-height:1.5;color:var(--muted)}
+.capacity-overview[data-state="short"] .target-readout strong{color:#8a4c25}
+.compare-link{justify-self:end;border:0;background:transparent;color:var(--green);font-size:12px;padding:2px 0;text-decoration:underline;text-underline-offset:3px}
+.compare-actions{display:flex;gap:6px;flex-wrap:wrap}.room-progress{padding:8px 10px;background:#f2f7ef;border-radius:6px;color:#315742;font-size:13px;line-height:1.55}
+.room-filter{display:flex;align-items:center;gap:10px;margin:12px 0 7px;color:var(--muted);font-size:13px}.room-filter select{width:auto;font-size:13px;min-height:32px}
+.room-rank-row{border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 3px}.room-rank-row>div{min-width:0}
+.room-rank-row strong{font-size:14px}.room-rank-row small,.room-rank-count{display:block;font-size:12px;line-height:1.55;color:var(--muted)}.room-rank-count{font-size:14px;color:var(--ink);margin-top:3px}
+.room-flag{margin-left:5px;display:inline-block;font-size:11px;padding:1px 5px;border-radius:4px;background:#e9ede8;color:#3c4d42}.room-flag.best{background:#daebc9;color:#34572c}
+.room-rank-pages{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:7px;font-size:13px}.room-rank-row .button,.room-rank-pages .button{min-height:32px;padding:5px 10px;font-size:13px;white-space:nowrap}
+@media(max-width:700px){.compare-head:has(.compare-actions){flex-wrap:wrap}.compare-actions .button{min-height:34px}}
+.result-col .metrics{grid-template-columns:repeat(5,minmax(0,1fr))}
+.desk-comparison{padding:18px 20px}.compare-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.compare-head p{margin:3px 0 0}.compare-head .button{white-space:nowrap}.desk-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px;margin-top:14px}
+.desk-option{display:flex;flex-direction:column;gap:5px;border:1px solid var(--border);padding:11px 12px;border-radius:8px;font-size:13px;line-height:1.5}
+.desk-option.is-active{border-color:#77a288;background:#f2f7ef}.desk-option strong{font-size:15px}.desk-option small{color:var(--muted);font-size:12px}
+.desk-option .desk-count{margin-top:auto;font-weight:650}.desk-option .button{margin-top:4px;min-height:31px;font-size:12px}.desk-option .is-estimated{color:#8a4c25}
+.export-summary{background:#f3f6ef;border-radius:6px;padding:8px 10px}.room-fields{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.room-fields{min-width:0;border:0;padding:0;margin:0}.room-fields legend{padding:0;margin:0 0 7px;color:var(--ink);font-size:14px;font-weight:600}
+@media(max-width:700px){.capacity-overview{padding:12px 14px}.capacity-total{gap:9px;flex-wrap:wrap}.capacity-total strong{font-size:31px}.target-readout{max-width:62%}.target-readout span{font-size:12px}.desk-comparison{padding:14px}.compare-head{align-items:flex-start}.desk-options{grid-template-columns:1fr}.result-col .metrics{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.result-col .metrics div{border-right:0}}
+
+.store-source #import-survey,.store-source #survey-cases button{width:100%;justify-content:center}
+#survey-current{display:grid;gap:5px;border-left:3px solid #307457;padding:4px 10px;color:#355442}
+#survey-current[hidden]{display:none}
+#survey-current span{font-size:12px}#survey-current button{justify-self:start;padding:0}
+
+#case-result{padding:9px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;color:#43594f;font-size:13px;background:#f4f7f0}
+#case-result button{padding:2px 0}
+.store-source #survey-cases{margin:7px 0 12px}
+#survey-current{margin-bottom:12px}
+#survey-lounge-field{margin:0 14px 12px}
